@@ -24,3 +24,4 @@
 4-strpbrk.c : searches a string for any of a set of bytes
 5-strstr.c : Locates a substring
 7-printschessborard : prints the chessboard.
+8-diagsum : prints the sum of the two diagonals of a square matrix of integers
