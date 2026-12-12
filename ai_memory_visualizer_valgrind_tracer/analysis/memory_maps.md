@@ -347,3 +347,15 @@ environment.
 | In aliasing_example | `a`, `b`, `n`, `arr`, `i` | 20-byte array and printf buffer |
 | Typical bug | using the address of a local after return | use after free, memory leak |
  
+## 5. Heap ownership
+
+- **aliasing_example:** `make_numbers` allocates the 20-byte block but does
+  not free it: it transfers ownership to its caller by returning the address.
+  `main` becomes the owner through `a`, and `main` must free it exactly once.
+  After `b = a;`, `b` is only an alias: it does not own a second block.
+  `free(a)` ends the lifetime of the only block, so `b` becomes dangling at
+  the same moment, even though its value does not change.
+- **stack_example:** no heap memory is owned by the program's code. Stack
+  variables are owned by their frame and become invalid as soon as the
+  function returns: their address must never be used after the return.
+- **stdout buffer:** owned by the C library, which frees it at normal exit.
