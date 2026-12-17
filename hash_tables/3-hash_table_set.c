@@ -14,20 +14,20 @@ hash_node_t *create_node(const char *key, const char *value)
 	hash_node_t *node;
 
 	node = malloc(sizeof(hash_node_t));
-	if (node == ___)
+	if (node == NULL)
 		return (NULL);
 
-	node->key = strdup(___);
+	node->key = strdup(key);
 	if (node->key == NULL)
 	{
-		free(___);
+		free(node);
 		return (NULL);
 	}
 
-	node->value = strdup(___);
+	node->value = strdup(value);
 	if (node->value == NULL)
 	{
-		free(node->___);
+		free(node->key);
 		free(node);
 		return (NULL);
 	}
